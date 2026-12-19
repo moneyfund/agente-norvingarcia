@@ -1,27 +1,6 @@
-import { Bath, BedDouble, Heart, MapPin, Ruler } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight, Bath, BedDouble, Heart, MapPin, Ruler } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { applyImageFallback, formatUSD, isPositiveNumber, operationLabel, pricePerArea, propertyCover, propertyUnit } from '../utils/propertyPresentation';
-
-function moveLight(event) {
-  if (event.pointerType !== 'mouse' || !window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
-  const card = event.currentTarget;
-  const rect = card.getBoundingClientRect();
-  const x = (event.clientX - rect.left) / rect.width;
-  const y = (event.clientY - rect.top) / rect.height;
-  card.style.setProperty('--card-x', `${x * 100}%`);
-  card.style.setProperty('--card-y', `${y * 100}%`);
-  card.style.setProperty('--card-rx', `${(0.5 - y) * 6}deg`);
-  card.style.setProperty('--card-ry', `${(x - 0.5) * 6}deg`);
-  card.style.setProperty('--card-pan-x', `${(0.5 - x) * 10}px`);
-  card.style.setProperty('--card-pan-y', `${(0.5 - y) * 10}px`);
-}
-
-function resetLight(event) {
-  for (const name of ['x', 'y', 'rx', 'ry', 'pan-x', 'pan-y']) {
-    event.currentTarget.style.removeProperty(`--card-${name}`);
-  }
-}
 
 export function PropertySkeleton() {
   return (
@@ -33,24 +12,15 @@ export function PropertySkeleton() {
   );
 }
 
-function PropertyCard({ property, index = 0, variant = 'standard' }) {
-  const reducedMotion = useReducedMotion();
+function PropertyCard({ property, variant = 'standard', duplicate = false }) {
   const title = property.titulo || property.title || 'Propiedad';
   const unit = propertyUnit(property.unidadMedida);
   const perArea = pricePerArea(property);
   const area = isPositiveNumber(property.area) ? property.area : property.areaConstruida;
 
   return (
-    <motion.article
-      className={`ng-property-card ng-property-card--${variant}`}
-      initial={reducedMotion ? false : { opacity: 0.55, clipPath: 'inset(0 0 6% 0)' }}
-      whileInView={{ opacity: 1, clipPath: 'inset(-5px -5px -5px -5px)' }}
-      viewport={{ once: true, amount: 0.13 }}
-      transition={{ duration: reducedMotion ? 0 : 0.55, delay: reducedMotion ? 0 : Math.min(index, 3) * 0.055, ease: [0.22, 1, 0.36, 1] }}
-      onPointerMove={moveLight}
-      onPointerLeave={resetLight}
-    >
-      <Link to={`/propiedad/${property.id}`} state={{ property }} className="ng-card-link">
+    <article className={`ng-property-card ng-property-card--${variant}`} aria-hidden={duplicate || undefined}>
+      <Link to={`/propiedad/${property.id}`} state={{ property }} className="ng-card-link" tabIndex={duplicate ? -1 : undefined}>
         <div className="ng-card-media">
           <img
             src={propertyCover(property)}
@@ -79,11 +49,11 @@ function PropertyCard({ property, index = 0, variant = 'standard' }) {
           </div>
           <div className="ng-card-action-row">
             {perArea !== null && <p className="ng-card-unit">{formatUSD(perArea)} / {unit.long}</p>}
-            <span className="ng-card-view" aria-hidden="true">VER</span>
+            <span className="ng-card-view" aria-hidden="true">Ver propiedad <ArrowUpRight size={16} /></span>
           </div>
         </div>
       </Link>
-    </motion.article>
+    </article>
   );
 }
 
