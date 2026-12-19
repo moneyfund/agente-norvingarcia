@@ -33,7 +33,7 @@ function HomeShowroom() {
         <button type="button" aria-pressed={!land} onClick={() => setCategory('seleccion')}>Selección general</button>
         <button type="button" aria-pressed={land} onClick={() => setCategory('tierra')}>Terrenos y fincas</button>
       </div>
-      <PropertyRail title={land ? 'Terrenos y fincas' : premium.length ? 'Propiedades destacadas' : 'Propiedades recientes'} properties={selected.slice(0, 8)} loading={loading} autoplay>
+      <PropertyRail title={land ? 'Terrenos y fincas' : premium.length ? 'Propiedades destacadas' : 'Propiedades recientes'} properties={selected.slice(0, 8)} loading={loading}>
         {!loading && !selected.length && <p className="ng-feed-message" role={error ? 'alert' : 'status'}>
           {error ? 'No se pudo cargar el inventario. Puedes volver a intentarlo desde el catálogo.' : 'Por el momento no hay propiedades en esta selección.'}
         </p>}
@@ -64,13 +64,13 @@ export default function HomePage() {
       </section>
       <section className="ng-owner">
         <div className="ng-owner-photo">
-          <img src="/img/matagalpa-residencia.webp" width="1000" height="750" alt="Residencia del portafolio inmobiliario" loading="lazy" decoding="async" />
+          <img src="/brand/atelier.webp" srcSet="/brand/atelier-small.webp 720w, /brand/atelier.webp 1280w" sizes="(max-width: 760px) 100vw, 55vw" width="1280" height="853" alt="" loading="lazy" decoding="async" />
         </div>
         <div className="ng-owner-copy">
           <p className="ng-label">Para propietarios</p>
           <h2 className="ng-display">Tu propiedad,<br /><em>en el mercado.</em></h2>
           <p>Cuéntame dónde está y qué la hace especial. Trabajaremos en cómo presentarla, a qué compradores llegar y cómo organizar las visitas.</p>
-          <Link to="/quieres-vender" className="ng-button ng-button--wine">Vender mi propiedad</Link>
+          <Link to="/quieres-vender" className="ng-button ng-button--metal">Vender mi propiedad</Link>
           <Link to="/sobre-mi" className="ng-owner-about">Conocer al agente</Link>
         </div>
       </section>
