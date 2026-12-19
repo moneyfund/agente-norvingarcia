@@ -8,6 +8,7 @@ import './styles/brand.css';
 import './styles/showroom.css';
 import './styles/interior.css';
 import './styles/refinement.css';
+import './styles/commercial.css';
 import { AuthProvider } from './context/AuthContext';
 
 ReactDOM.createRoot(document.getElementById('root')).render(

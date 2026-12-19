@@ -7,7 +7,7 @@ export function Monogram() {
 export default function BrandMark() {
   return (
     <Link to="/" className="ng-brand" aria-label="Norvin García, inicio">
-      <Monogram />
+      <img className="ng-monogram ng-monogram--flat" src="/brand/ng-white.svg" alt="" width="92" height="54" aria-hidden="true" />
       <span className="ng-wordmark">Norvin García<small>Real Estate</small></span>
     </Link>
   );
